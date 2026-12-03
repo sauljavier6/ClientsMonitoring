@@ -1,7 +1,8 @@
+import { mediaUrl } from '../../../api/api';
 // src/components/FlyerUploadForm.tsx
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import React, { useEffect, useState } from 'react'
-import { getFlyers, updateFlyer } from '../../api/flyerApi'
+import { getFlyers, updateFlyer } from '../../../api/AdminApis/flyerApi'
 import { toast } from 'react-toastify'
 
 export default function FormFlyerComponent() {
@@ -62,7 +63,7 @@ export default function FormFlyerComponent() {
       return preview;
     }
 
-    return `${import.meta.env.VITE_MEDIA_URL}${preview}`;
+    return `${mediaUrl}${preview}`;
   };
 
 

@@ -1,5 +1,6 @@
+import { mediaUrl } from '../../../api/api';
 import { useQuery } from "@tanstack/react-query";
-import { getFlyers } from "../../api/flyerApi";
+import { getFlyers } from "../../../api/AdminApis/flyerApi";
 
 export default function FlyerComponent() {
   const { data, isLoading, error } = useQuery({
@@ -13,7 +14,7 @@ export default function FlyerComponent() {
   return (
     <div className="w-full overflow-hidden shadow-lg">
       <img
-        src={`${import.meta.env.VITE_MEDIA_URL}${data.Url}`}
+        src={`${mediaUrl}${data.Url}`}
         alt={`Flyer ${data.ID_Flyer}`}
         className="w-full h-auto object-cover"
       />

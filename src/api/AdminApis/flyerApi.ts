@@ -1,9 +1,10 @@
+import { apiUrl } from '../api';
 interface FlyerData {
   Url: string;
 }
 
 export const createFlyer = async (data: FlyerData) => {
-  const res = await fetch(`${import.meta.env.VITE_API_URL}/flyer`, {
+  const res = await fetch(`${apiUrl}/flyer`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -21,7 +22,7 @@ export const createFlyer = async (data: FlyerData) => {
 
 
 export const getFlyers = async () => {
-  const res = await fetch(`${import.meta.env.VITE_API_URL}/flyer`, {
+  const res = await fetch(`${apiUrl}/flyer`, {
     method: 'GET',
   });
 
@@ -36,7 +37,7 @@ export const getFlyers = async () => {
 
 export const updateFlyer = async (formData: any) => {
     console.log('entro a la api', formData)
-  const res = await fetch(`${import.meta.env.VITE_API_URL}/flyer`, {
+  const res = await fetch(`${apiUrl}/flyer`, {
     method: 'PUT',
     body: formData,
   });

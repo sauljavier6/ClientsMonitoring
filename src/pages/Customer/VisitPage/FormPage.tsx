@@ -1,5 +1,5 @@
-import FlyerComponent from "../../components/flayercomponent/FlayerComponent";
-import FormComponent from "../../components/formcomponent/FormComponent";
+import FlyerComponent from "../../../components/CustomerComponents/FlyerComponents/FlayerComponent";
+import FormComponent from "../../../components/CustomerComponents/VisitComponents/FormComponent";
 
 
 export default function FormPage() {

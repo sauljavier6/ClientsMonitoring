@@ -1,7 +1,7 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
-import FormPage from '../pages/formpage/FormPage';
-import FormLayout from '../layout/FormLayout';
-import FormImagenPage from '../pages/formimagenpage/FormImagenPage';
+import FormPage from '../pages/Customer/VisitPage/FormPage';
+import FormLayout from '../Layouts/CustomerLayout/FormLayout';
+import FormImagenPage from '../pages/Admin/FlyerPage/FormImagenPage';
 
 export default function AppRoutes (){
 

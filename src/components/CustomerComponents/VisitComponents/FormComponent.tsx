@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { createUser, getUserByTelefono } from '../../api/formApi';
+import { createUser, getUserByTelefono } from '../../../api/customerApis/formApi';
 import { toast } from 'react-toastify';
-import BarcodeScanner from '../BarcodeScanner/BarcodeScanner';
+import BarcodeScanner from '../../shared/BarcodeScanner/BarcodeScanner';
 
 interface FormData {
   nombre: string;

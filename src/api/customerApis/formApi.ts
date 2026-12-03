@@ -1,3 +1,4 @@
+import { apiUrl } from '../api';
 interface CreateUserData {
   Name: string;
   Phone: string;
@@ -9,7 +10,7 @@ interface CreateUserData {
 }
 
 export const createUser = async (data: CreateUserData) => {
-  const res = await fetch(`${import.meta.env.VITE_API_URL}/form`, {
+  const res = await fetch(`${apiUrl}/form`, {
   method: 'POST',
   headers: {
     'Content-Type': 'application/json',
@@ -27,7 +28,7 @@ export const createUser = async (data: CreateUserData) => {
 
 
 export const getUserByTelefono = async (Phone: string) => {
-  const res = await fetch(`${import.meta.env.VITE_API_URL}/form?Phone=${encodeURIComponent(Phone)}`, {
+  const res = await fetch(`${apiUrl}/form?Phone=${encodeURIComponent(Phone)}`, {
     method: 'GET',
     headers: {
       'Content-Type': 'application/json',
