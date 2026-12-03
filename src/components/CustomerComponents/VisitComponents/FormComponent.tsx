@@ -20,7 +20,6 @@ export default function FormComponent() {
     correo: '',
     motivoCompra: ''
   });
-  console.log(formData)
   const [isScannerOpen, setIsScannerOpen] = useState(false);
   const [isExistingUser, setIsExistingUser] = useState(true);
   const [isChecked, setIsChecked] = useState(false);
@@ -46,20 +45,23 @@ export default function FormComponent() {
   };
 
   useEffect(() => {
-    if (formData.telefono.trim() !== '') {
+    if (formData.telefono.length === 10) {
+      let active = true;
       const fetchProduct = async () => {
         try {
           const data = await getUserByTelefono(formData.telefono);
+          if (!active) return;
           setFormData({
-            nombre: data.Name,
-            telefono: data.Phone,
-            lada: data.Pais,
-            correo: data.Email,
-            motivoCompra: data.MotivoCompra
+            nombre: data.Name ?? '',
+            telefono: data.Phone ?? formData.telefono,
+            lada: data.Pais ?? '+52',
+            correo: data.Email ?? '',
+            motivoCompra: data.MotivoCompra ?? ''
           });
-          setIsChecked(data.Termsandconditions);
+          setIsChecked(data.Termsandconditions === true);
           setIsExistingUser(true);
         } catch (error) {
+          if (!active) return;
           setFormData({
             nombre: '',
             telefono: formData.telefono,
@@ -74,6 +76,7 @@ export default function FormComponent() {
       };
 
       fetchProduct();
+      return () => { active = false; };
     }else{
       setIsExistingUser(true)
     }
@@ -125,7 +128,7 @@ export default function FormComponent() {
     formData.correo.trim() !== '' &&
     formData.telefono.trim() !== '' &&
     formData.lada.trim() !== '' &&
-    formData.motivoCompra.trim() !== '' &&
+    (formData.motivoCompra ?? '').trim() !== '' &&
     isTicket.trim() !== '' &&
     isChecked;
 
@@ -241,20 +244,17 @@ export default function FormComponent() {
 
       {/* Motivo de compra */}
       <label className="block mb-4">
-        <span className="block text-sm font-medium text-gray-500">Teléfono</span>
+        <span className="block text-sm font-medium text-gray-500">Motivo de compra</span>
         <select
           name="motivoCompra"
           value={formData.motivoCompra}
           onChange={handleChange}
-          disabled={isExistingUser}
           required
           className={`mt-1 block w-full px-3 py-2 rounded-md shadow-sm border 
             focus:outline-none 
-            ${isExistingUser
-              ? 'bg-gray-100 text-gray-400 cursor-not-allowed border-gray-300'
-              : 'bg-white text-black border-gray-300'}`}
+            bg-white text-black border-gray-300`}
         >
-          <option value="" disabled selected hidden>Motivo de compra</option>
+          <option value="" disabled hidden>Motivo de compra</option>
           <option value="hogar">Hogar</option>
           <option value="negocio">Negocio</option>
           <option value="ambos">Ambos</option>
