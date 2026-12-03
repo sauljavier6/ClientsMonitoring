@@ -1,4 +1,4 @@
-import { mediaUrl } from '../../../api/api';
+import { mediaUrl, apiUrl } from '../../../api/api';
 // src/components/FlyerUploadForm.tsx
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import React, { useEffect, useState } from 'react'
@@ -33,16 +33,16 @@ export default function FormFlyerComponent() {
   const { mutate } = useMutation({
     mutationFn: updateFlyer,
     onError: (error) => {
-        toast.error(`${error.message}`, {
+      toast.error(`${error.message}`, {
         position: "top-right",
-        });
+      });
     },
     onSuccess: () => {
-        toast.success("Flyer registrado con éxito", {
+      toast.success("Flyer registrado con éxito", {
         position: "top-right",
         progressClassName: "custom-progress",
-        });
-        queryClient.invalidateQueries({ queryKey: ['flyer'] });
+      });
+      queryClient.invalidateQueries({ queryKey: ['flyer'] });
     },
   });
 
@@ -58,12 +58,19 @@ export default function FormFlyerComponent() {
 
   const getImageSrc = (preview: string) => {
     if (!preview) return '';
-    
+
     if (preview.startsWith('blob:') || preview.startsWith('http://') || preview.startsWith('https://')) {
       return preview;
     }
 
     return `${mediaUrl}${preview}`;
+  };
+
+  const handleDownloadReporte = () => {
+    window.open(
+      `${apiUrl}/form/reporte`,
+      "_blank"
+    );
   };
 
 
@@ -91,6 +98,13 @@ export default function FormFlyerComponent() {
         className="w-full bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded-lg"
       >
         Subir Flyer
+      </button>
+      <button
+        type="button"
+        onClick={handleDownloadReporte}
+        className="w-full mt-3 bg-gray-700 hover:bg-gray-800 text-white py-2 px-4 rounded-lg"
+      >
+        Descargar Reporte
       </button>
     </form>
   )

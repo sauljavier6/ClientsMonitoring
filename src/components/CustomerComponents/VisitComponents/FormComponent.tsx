@@ -2,14 +2,15 @@ import React, { useEffect, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { createUser, getUserByTelefono } from '../../../api/customerApis/formApi';
 import { toast } from 'react-toastify';
-import BarcodeScanner from '../../shared/BarcodeScanner/BarcodeScanner';
 
 interface FormData {
   nombre: string;
   telefono: string;
   lada: string;
   correo: string;
+  isWhatsapp: boolean;
   motivoCompra: string;
+  sucursal: string;
 }
 
 export default function FormComponent() {
@@ -18,9 +19,12 @@ export default function FormComponent() {
     telefono: '',
     lada: '+52',
     correo: '',
-    motivoCompra: ''
+    isWhatsapp: true,
+    motivoCompra: '',
+    sucursal: "",
   });
-  const [isScannerOpen, setIsScannerOpen] = useState(false);
+
+
   const [isExistingUser, setIsExistingUser] = useState(true);
   const [isChecked, setIsChecked] = useState(false);
   const [isTicket, setTicket] = useState('');
@@ -34,11 +38,6 @@ export default function FormComponent() {
       [name]: value,
     }));
   };
-
-  function handleScan(codigo: string) {
-    setTicket(codigo);
-    setIsScannerOpen(false);
-  }
 
   const handleCheckboxChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setIsChecked(e.target.checked);
@@ -56,9 +55,11 @@ export default function FormComponent() {
             telefono: data.Phone ?? formData.telefono,
             lada: data.Pais ?? '+52',
             correo: data.Email ?? '',
-            motivoCompra: data.MotivoCompra ?? ''
+            isWhatsapp: data.IsWhatsapp ?? true,
+            motivoCompra: data.MotivoCompra ?? '',
+            sucursal: data.Sucursal ?? ''
           });
-          setIsChecked(data.Termsandconditions === true);
+          setIsChecked(data.Termsandconditions);
           setIsExistingUser(true);
         } catch (error) {
           if (!active) return;
@@ -67,7 +68,9 @@ export default function FormComponent() {
             telefono: formData.telefono,
             lada: '+52',
             correo: '',
-            motivoCompra: ''
+            isWhatsapp: true,
+            motivoCompra: '',
+            sucursal: ''
           });
           setIsChecked(false);
           setIsExistingUser(false);
@@ -77,7 +80,7 @@ export default function FormComponent() {
 
       fetchProduct();
       return () => { active = false; };
-    }else{
+    } else {
       setIsExistingUser(true)
     }
   }, [formData.telefono]);
@@ -87,20 +90,20 @@ export default function FormComponent() {
   const { mutate } = useMutation({
     mutationFn: createUser,
     onError: (error) => {
-        toast.error(`${error.message}`, {
+      toast.error(`${error.message}`, {
         position: "top-right",
-        });
+      });
     },
     onSuccess: (data) => {
-      const mensaje = data.message || "Registro exitoso";
+      const mensaje = data.message || "¡Bienvenido a la comunidad Smart +!";
 
       toast.success(mensaje, {
         position: "top-right",
         progressClassName: "custom-progress",
-         icon: false,
+        icon: false,
       });
 
-      setFormData({ nombre: '', telefono: '', lada: '+52', correo: '', motivoCompra: '' });
+      setFormData({ nombre: '', telefono: '', lada: '+52', correo: '', isWhatsapp: true, motivoCompra: '', sucursal: '' });
       setIsChecked(false);
       setTicket('');
 
@@ -117,7 +120,9 @@ export default function FormComponent() {
       Email: formData.correo,
       Termsandconditions: isChecked,
       Ticket: isTicket,
-      MotivoCompra: formData.motivoCompra
+      IsWhatsapp: formData.isWhatsapp,
+      MotivoCompra: formData.motivoCompra,
+      Sucursal: formData.sucursal
     };
 
     mutate(newuser);
@@ -126,41 +131,40 @@ export default function FormComponent() {
   const isFormValid =
     formData.nombre.trim() !== '' &&
     formData.correo.trim() !== '' &&
-    formData.telefono.trim() !== '' &&
+    formData.telefono.length === 10 &&
     formData.lada.trim() !== '' &&
-    (formData.motivoCompra ?? '').trim() !== '' &&
-    isTicket.trim() !== '' &&
+    isTicket.length === 25 &&
+    formData.motivoCompra !== '' &&
+    formData.sucursal !== '' &&
     isChecked;
 
   return (
-    <>
     <form
       onSubmit={handleSubmit}
       className="max-w-md mx-auto p-6 bg-white rounded-xl shadow"
     >
       <h2 className="text-xl font-bold mb-6 text-center text-red-600">
-        Registro de Visita
+        Regístrate hoy para ser parte de nuestra comunidad exclusiva
+        y recibe las mejores ofertas
       </h2>
 
       {/* Ticket */}
       <label className="block mb-4">
         <span className="block text-sm font-medium text-gray-500"># Ticket</span>
-        <div className="flex gap-2">
-          <input
-            type="text"
-            name="ticket"
-            placeholder="0000000000000000000000000"
-            minLength={25}
-            maxLength={25}
-            value={isTicket}
-            onChange={(e) => {
-              const soloNumeros = e.target.value.replace(/\D/g, '');
-              setTicket(soloNumeros);
-            }}
-            required
-            className="w-full border border-gray-300 rounded-md shadow-sm px-3 py-2 focus:ring-red-500 focus:border-red-500"
-          />
-        </div>
+        <input
+          type="text"
+          name="ticket"
+          placeholder="0000000000000000000000000"
+          minLength={25}
+          maxLength={25}
+          value={isTicket}
+          onChange={(e) => {
+            const soloNumeros = e.target.value.replace(/\D/g, ''); // Elimina todo lo que no sea número
+            setTicket(soloNumeros);
+          }}
+          required
+          className="w-full border border-gray-300 rounded-md shadow-sm px-3 py-2 focus:ring-red-500 focus:border-red-500"
+        />
       </label>
 
       {/* Teléfono */}
@@ -184,17 +188,69 @@ export default function FormComponent() {
             type="tel"
             name="telefono"
             placeholder="Ej: 6644567890"
-            minLength={10}
-            maxLength={10}
             value={formData.telefono}
             onChange={(e) => {
-              const soloNumeros = e.target.value.replace(/\D/g, ''); // elimina letras, símbolos, espacios
-              e.target.value = soloNumeros;
-              handleChange(e); // sigue usando tu función original
+              const soloNumeros = e.target.value
+                .replace(/\D/g, "")
+                .slice(0, 10);
+
+              setFormData((prev) => ({
+                ...prev,
+                telefono: soloNumeros,
+              }));
             }}
             required
             className="w-2/3 border border-gray-300 rounded-md shadow-sm px-3 py-2 focus:ring-red-500 focus:border-red-500"
           />
+        </div>
+        {formData.telefono.length > 0 &&
+          formData.telefono.length < 10 && (
+            <p className="text-red-500 text-xs mt-1">
+              El teléfono debe contener exactamente 10 dígitos
+            </p>
+          )}
+      </label>
+
+      {/* isWhatsApp */}
+      <label className="block mb-4">
+        <span className="block text-sm font-medium text-gray-500 mb-2">
+          ¿El número proporcionado cuenta con WhatsApp?
+        </span>
+
+        <div className="flex items-center gap-6">
+          {/* Sí */}
+          <label className="flex items-center gap-2 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={formData.isWhatsapp === true}
+              onChange={() =>
+                setFormData({
+                  ...formData,
+                  isWhatsapp: true,
+                })
+              }
+              className="h-4 w-4 text-primary border-gray-300 rounded focus:ring-primary"
+            />
+
+            <span className="text-sm text-gray-700">Sí</span>
+          </label>
+
+          {/* No */}
+          <label className="flex items-center gap-2 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={formData.isWhatsapp === false}
+              onChange={() =>
+                setFormData({
+                  ...formData,
+                  isWhatsapp: false,
+                })
+              }
+              className="h-4 w-4 text-primary border-gray-300 rounded focus:ring-primary"
+            />
+
+            <span className="text-sm text-gray-700">No</span>
+          </label>
         </div>
       </label>
 
@@ -237,30 +293,67 @@ export default function FormComponent() {
           className={`mt-1 block w-full px-3 py-2 rounded-md shadow-sm border 
           focus:ring-red-500 focus:border-red-500 
           ${isExistingUser
-            ? 'bg-gray-100 text-gray-400 cursor-not-allowed border-gray-300'
-            : 'bg-white text-black border-gray-300'}`}
+              ? 'bg-gray-100 text-gray-400 cursor-not-allowed border-gray-300'
+              : 'bg-white text-black border-gray-300'}`}
         />
       </label>
 
       {/* Motivo de compra */}
-      <label className="block mb-4">
-        <span className="block text-sm font-medium text-gray-500">Motivo de compra</span>
+      <label className="block mb-6">
+        <span className="block text-sm font-medium text-gray-500">
+          Motivo de compra
+        </span>
+
         <select
           name="motivoCompra"
           value={formData.motivoCompra}
           onChange={handleChange}
           required
-          className={`mt-1 block w-full px-3 py-2 rounded-md shadow-sm border 
-            focus:outline-none 
-            bg-white text-black border-gray-300`}
+          className="mt-1 block w-full px-3 py-2 rounded-md shadow-sm border border-gray-300 bg-white text-black focus:ring-red-500 focus:border-red-500"
         >
-          <option value="" disabled hidden>Motivo de compra</option>
+          <option value="">Selecciona una opción</option>
           <option value="hogar">Hogar</option>
           <option value="negocio">Negocio</option>
           <option value="ambos">Ambos</option>
         </select>
       </label>
 
+      {/* Sucursal */}
+      <label className="block mb-6">
+        <span className="block text-sm font-medium text-gray-500">
+          Sucursal
+        </span>
+
+        <select
+          name="sucursal"
+          value={formData.sucursal}
+          onChange={handleChange}
+          required
+          className="mt-1 block w-full px-3 py-2 rounded-md shadow-sm border border-gray-300 bg-white text-black focus:ring-red-500 focus:border-red-500"
+        >
+          <option value="">Selecciona una sucursal</option>
+
+          <option value="420">420 - LA MESA</option>
+          <option value="422">422 - CENTRO</option>
+          <option value="423">423 - SOLER</option>
+          <option value="424">424 - LOPEZ MATEOS</option>
+          <option value="425">425 - SALINAS</option>
+          <option value="426">426 - BENITO JUAREZ</option>
+          <option value="427">427 - TRANSPENINSULAR</option>
+          <option value="428">428 - SAN LUIS RIO COLORADO</option>
+          <option value="429">429 - ROSARITO</option>
+          <option value="520">520 - INSURGENTES</option>
+          <option value="521">521 - CASABLANCA</option>
+          <option value="522">522 - NUEVO MEXICALI</option>
+          <option value="593">593 - ALMACEN</option>
+          <option value="530">530 - CASTILLO</option>
+          <option value="531">531 - GALERIAS</option>
+          <option value="532">532 - TECATE</option>
+          <option value="533">533 - CETYS</option>
+          <option value="534">534 - ALTABRISA</option>
+          <option value="535">535 - VENTAS CORPORATIVAS</option>
+        </select>
+      </label>
 
       {/* Checkbox */}
       <div className="flex items-center space-x-2 mb-4">
@@ -286,30 +379,20 @@ export default function FormComponent() {
       <button
         type="submit"
         disabled={!isFormValid}
-        className={`w-full ${
-          isFormValid ? 'bg-red-600 hover:bg-red-700' : 'bg-gray-300 cursor-not-allowed'
-        } text-white font-medium py-2 px-4 rounded-lg`}
+        className={`w-full ${isFormValid ? 'bg-red-600 hover:bg-red-700' : 'bg-gray-300 cursor-not-allowed'
+          } text-white font-medium py-2 px-4 rounded-lg`}
       >
-        Registrar Visita
+        Unirte
       </button>
+
+      {/* Imagen inferior */}
+      <div className="mt-6 flex justify-center">
+        <img
+          src="/ticket.jpg"
+          alt="Smart Final"
+          className="w-full max-w-md rounded-lg shadow-md"
+        />
+      </div>
     </form>
-      {/* Mostrar el escáner solo si está abierto */}
-      {isScannerOpen && (
-        <div className="fixed inset-0 bg-black bg-opacity-75 flex justify-center items-center z-50">
-          <div className="bg-white p-4 rounded-lg max-w-lg w-full">
-            <button
-              onClick={() => setIsScannerOpen(false)}
-              className="mb-2 text-red-600 font-bold"
-            >
-              Cerrar Escáner
-            </button>
-            <div className="p-4">
-              <h1 className="text-xl font-bold mb-4">Escáner de código de barras</h1>
-              <BarcodeScanner onScan={handleScan} />
-            </div>
-          </div>
-        </div>
-      )}
-    </>
   );
 }

@@ -1,12 +1,12 @@
-// App.tsx
-import { BrowserRouter as Router } from 'react-router-dom'
-import AppRoutes from './routes/AppRoutes'
+import { BrowserRouter as Router } from 'react-router-dom';
+import AppRoutes from './routes/AppRoutes.js';
 
 function App() {
+
   return (
-    <Router basename="/portalVisitas">
-      <AppRoutes />
-    </Router>
+      <Router>
+        <AppRoutes />
+      </Router>
   )
 }
 

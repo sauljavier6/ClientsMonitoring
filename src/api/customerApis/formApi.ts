@@ -6,7 +6,9 @@ interface CreateUserData {
   Email: string;
   Termsandconditions: boolean;
   Ticket: string;
+  IsWhatsapp: Boolean;
   MotivoCompra: string;
+  Sucursal: String;
 }
 
 export const createUser = async (data: CreateUserData) => {
