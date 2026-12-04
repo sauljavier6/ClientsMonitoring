@@ -99,3 +99,45 @@
 @media(max-width:760px){.mk-campaign-detail{grid-template-columns:1fr;gap:12px;padding:12px}.mk-campaign-detail .mk-customer-hero{padding:18px}.mk-campaign-detail .mk-customer-hero h1{font-size:28px}.mk-campaign-detail .mk-registration{padding:16px}.mk-how{gap:7px}.mk-registration h2{font-size:22px}}
 
 .mk-client-notice{display:flex;align-items:flex-start;gap:12px;padding:14px;border:1px solid #f0d4ad;border-left:4px solid #b7791f;background:#fffaf1;color:#694719;border-radius:9px;margin:0 0 18px}.mk-notice-icon{display:grid;place-items:center;width:24px;height:24px;flex-shrink:0;border:1px solid currentColor;border-radius:50%;font-weight:750}.mk-client-notice>div{flex:1;min-width:0}.mk-client-notice strong{display:block;font-size:14px}.mk-client-notice p{margin:4px 0 0;font-size:13px;line-height:1.5;overflow-wrap:anywhere}.mk-customer .mk-notice-action,.mk-customer .mk-notice-close{background:transparent;color:inherit;padding:0;border:0;border-radius:3px}.mk-customer .mk-notice-action{font-size:13px;text-decoration:underline;margin-top:10px;text-align:left}.mk-customer .mk-notice-close{font-size:22px;line-height:1;min-width:24px}.mk-notice-close:focus-visible,.mk-notice-action:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+/* Smart & Final Mexico-inspired brand palette */
+.mk-shell,.mk-public,.mk-customer{--sf-red:#c8102e;--sf-red-dark:#a30c25;--sf-ink:#29272a;--sf-muted:#655f63;--sf-line:#e5dfe0;--sf-soft:#fff3f4;--sf-yellow:#ffc629;color:var(--sf-ink);background:#f7f6f5}
+.mk-shell .mk-sidebar{background:linear-gradient(180deg,#272426,#393033);border-right-color:#47383c}
+.mk-brand-text small,.mk-nav-label{color:#d2c5c8}
+.mk-shell .mk-sidebar button{color:#f2e9eb}
+.mk-shell .mk-sidebar button.active{background:var(--sf-red-dark);color:white;box-shadow:none}
+.mk-sidebar button.active:before{background:var(--sf-yellow)}
+.mk-avatar{background:var(--sf-red)}
+.mk-shell .mk-topbar,.mk-customer-header{border-bottom:3px solid var(--sf-red)}
+.mk-page-heading h1,.mk-card h2,.mk-card h3,.mk-topbar-left strong,.mk-card label{color:var(--sf-ink)}
+.mk-shell .mk-card,.mk-public .mk-card,.mk-campaign-detail .mk-registration{border-color:var(--sf-line);box-shadow:0 3px 16px #29272a09}
+.mk-shell button,.mk-public button{background:var(--sf-red);color:white}
+.mk-shell .mk-icon-button,.mk-shell .mk-logout,.mk-scroll td button{background:white;color:var(--sf-red-dark);border-color:var(--sf-line)}
+.mk-shell .mk-icon-button:hover,.mk-shell .mk-logout:hover,.mk-scroll td button:hover{background:var(--sf-soft);color:var(--sf-red-dark);border-color:#e8b9c2}
+.mk-shell .mk-kpi{border-top-color:var(--sf-red)}
+.mk-bar div,.mk-network{background:var(--sf-red-dark)}
+.mk-scroll th{background:#f5eeee;color:#55454a;border-bottom-color:var(--sf-line)}
+.mk-scroll td{border-bottom-color:var(--sf-line)}
+.mk-scroll tbody tr:nth-child(even){background:#fcfaf9}
+.mk-scroll tbody tr:hover{background:var(--sf-soft)}
+.mk-shell a,.mk-public a,.mk-customer a{color:var(--sf-red-dark)}
+.mk-public{background:radial-gradient(ellipse at top,#f9e6e8,#f7f6f5 70%)}
+.mk-customer-header span,.mk-muted,.mk-count,.mk-customer-footer,.mk-promo-date,.mk-promos-heading>span{color:var(--sf-muted)}
+.mk-customer-hero,.mk-campaign-home .mk-customer-hero,.mk-campaign-detail .mk-customer-hero{background:linear-gradient(125deg,#a30c25,#c8102e);border-top:4px solid var(--sf-yellow);color:white}
+.mk-eyebrow{color:#ffe4a0}
+.mk-customer-hero p,.mk-campaign-detail .mk-hero-note,.mk-how>div{color:#fff4f5}
+.mk-how>div span{background:var(--sf-yellow);color:#392900}
+.mk-customer .mk-promo-tile{border-color:var(--sf-line);color:var(--sf-ink)}
+.mk-promo-cover{background:linear-gradient(135deg,#fff4e0,#fbe5e8);color:var(--sf-red-dark)}
+.mk-promo-body p{color:var(--sf-muted)}
+.mk-promo-cta,.mk-customer .mk-primary{background:var(--sf-red);color:white}
+.mk-customer .mk-primary:hover:not(:disabled),.mk-promo-tile:hover .mk-promo-cta{background:var(--sf-red-dark)}
+.mk-customer .mk-secondary{background:var(--sf-soft);color:var(--sf-red-dark)}
+.mk-steps li.current{color:var(--sf-red-dark)}
+.mk-steps li.current span{background:var(--sf-red);border-color:var(--sf-red);box-shadow:0 0 0 4px #fce6ea}
+.mk-ticket-progress progress,.mk-card input[type=checkbox]{accent-color:var(--sf-red)}
+.mk-registration .mk-ticket-help,.mk-folio{background:#faf6f5;border-color:var(--sf-line)}
+.mk-folio strong{color:var(--sf-red-dark)}
+.mk-card input:not([type=checkbox]),.mk-card select,.mk-card textarea{border-color:#d9d0d2}
+.mk-card input:focus,.mk-card textarea:focus,.mk-card select:focus,.mk-shell button:focus-visible,.mk-public button:focus-visible,.mk-customer button:focus-visible,.mk-promo-tile:focus-visible{outline:2px solid var(--sf-red);outline-offset:2px}
+.mk-customer-footer{border-top-color:var(--sf-line)}
