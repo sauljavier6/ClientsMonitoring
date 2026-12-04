@@ -141,3 +141,9 @@
 .mk-card input:not([type=checkbox]),.mk-card select,.mk-card textarea{border-color:#d9d0d2}
 .mk-card input:focus,.mk-card textarea:focus,.mk-card select:focus,.mk-shell button:focus-visible,.mk-public button:focus-visible,.mk-customer button:focus-visible,.mk-promo-tile:focus-visible{outline:2px solid var(--sf-red);outline-offset:2px}
 .mk-customer-footer{border-top-color:var(--sf-line)}
+
+/* Campaign artwork */
+.mk-image-field{border:1px dashed #d9d0d2;border-radius:10px;padding:12px;margin:14px 0;background:#fcfaf9}
+.mk-image-field label{margin:0 0 6px}.mk-image-preview{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-top:12px}.mk-image-preview img{width:min(100%,360px);max-height:240px;object-fit:contain;background:white;border-radius:8px;border:1px solid #e5dfe0}
+.mk-promo-cover.mk-cover-with-image{height:auto;aspect-ratio:16/9;background:white;overflow:hidden}.mk-cover-with-image img{width:100%;height:100%;object-fit:contain;display:block}.mk-cover-with-image .mk-promo-live{z-index:1;box-shadow:0 1px 6px #0002}
+.mk-campaign-detail .mk-hero-with-image{overflow:hidden}.mk-hero-image{display:block;width:100%;max-height:340px;object-fit:contain;background:white;border-radius:8px;margin-bottom:16px}
